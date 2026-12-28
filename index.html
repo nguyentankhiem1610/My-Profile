@@ -1,117 +1,89 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nguyễn Tấn Khiêm - My Profile</title>
+  <meta name="description"
+    content="Nguyễn Tấn Khiêm, Information Technology student at UEH. Web, mobile and AI projects from GitHub." />
   <link rel="icon" href="./img/logoNutanKIT.ico" />
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-  <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Pixelify Sans: the name only. Handjet: headings. VT323: text. The last two have Vietnamese letters. -->
+  <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@700&family=Pixelify+Sans:wght@700&family=VT323&display=swap"
     rel="stylesheet" />
-  <!-- Style -->
   <link rel="stylesheet" href="./style.css" />
+  <script>
+    // Set the saved theme before the first paint
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "night"; } catch (e) { }
+  </script>
 </head>
 
 <body>
-  <!-- Background Music -->
-  <audio id="bgMusic" loop>
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <audio id="bgMusic" loop preload="none">
     <source src="music/Vietsub __ Hóa Phàm - Dương Tử Hi (OST Tiên Nghịch).mp3" type="audio/mpeg">
   </audio>
 
-  <!-- Background Elements -->
-  <div class="stars-container" id="starsContainer"></div>
-  <div class="sun-rays" id="sunRays"></div>
-
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-      <a class="navbar-brand" href="#home">
-        <i class="fas fa-code"></i> Tan Khiem
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-        aria-label="Toggle navigation" title="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <img src="img/avatar-pixel.png" alt="" width="32" height="32"> Tan Khiem
+    </a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#projects">Projects</a>
+      <button type="button" data-open-contact>Contact</button>
+    </nav>
+    <div class="tools">
+      <button type="button" class="tool" id="themeToggle" aria-label="Switch between day and night">
+        <i data-icon="sun" class="when-night"></i><i data-icon="moon" class="when-day"></i>
       </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="#home">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#skills">Skills</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#journey">Journey</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#" id="navContactLink">Contact</a>
-          </li>
-        </ul>
-        <button class="theme-toggle-btn ms-3" id="themeToggle" title="Toggle Theme">
-          <i class="fas fa-sun sun-icon"></i>
-          <i class="fas fa-moon moon-icon"></i>
-        </button>
-        <button class="music-toggle-btn ms-2" id="musicToggle" title="Play/Pause Music">
-          <i class="fas fa-music music-icon"></i>
-        </button>
-      </div>
+      <button type="button" class="tool" id="botToggle" aria-label="Show bots" aria-pressed="true">
+        <i data-icon="bot"></i>
+      </button>
+      <button type="button" class="tool" id="musicToggle" aria-label="Play music" aria-pressed="false">
+        <i data-icon="music" class="when-paused"></i><i data-icon="pause" class="when-playing"></i>
+      </button>
+      <button type="button" class="tool menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false"
+        aria-controls="menu">
+        <i data-icon="menu"></i>
+      </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="hero-avatar"></div>
-      <h1>Hi Everyone!!! <br>
-        I'm Tan Khiem</h1>
-      <p class="hero-subtitle">
-        <span class="typewriter-text"></span>
-        <span class="typewriter-cursor">|</span>
-      </p>
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/khi%C3%AAm-t%E1%BA%A5n-29a949374/" class="social-link" title="LinkedIn">
-          <i class="fab fa-linkedin-in"></i>
-        </a>
-        <a href="https://github.com/nguyentankhiem1610" class="social-link" title="GitHub">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="mailto:hsntk1610@gmail.com" class="social-link" title="Email">
-          <i class="fas fa-envelope"></i>
-        </a>
+  <main>
+    <!-- Hero: the city is drawn in script.js -->
+    <section class="hero" id="home">
+      <canvas id="city" aria-hidden="true"></canvas>
+      <div class="hero-title">
+        <h1>Tan Khiem</h1>
+        <p>Web, mobile and AI projects from Hồ Chí Minh City</p>
       </div>
-
-      <div class="hero-buttons">
-        <a href="#projects" class="btn-primary-custom">
-          <i class="fas fa-arrow-right"></i> View Project
-        </a>
-        <a href="#about" class="btn-secondary-custom">
-          <i class="fas fa-user"></i> Learn More
-        </a>
+      <div class="dialog-box" id="heroDialog">
+        <img class="portrait" src="img/avatar-pixel.png" alt="Pixel portrait of Tấn Khiêm" width="160" height="160">
+        <div class="dialog-body">
+          <p class="speaker">Tấn Khiêm</p>
+          <p class="line">Hi everyone! I'm an <span id="typed">IT student at UEH</span><span class="caret"
+              aria-hidden="true"></span></p>
+          <div class="actions">
+            <a class="btn btn-main" href="#projects">View projects</a>
+            <a class="btn" href="https://github.com/nguyentankhiem1610" target="_blank" rel="noopener"><i
+                data-icon="github"></i> GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/khi%C3%AAm-t%E1%BA%A5n-29a949374/" target="_blank"
+              rel="noopener"><i data-icon="linkedin"></i> LinkedIn</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About Section -->
-  <section class="about" id="about">
-    <div class="container-section">
-      <h2 class="section-title">About</h2>
-      <div class="about-content">
+    <section class="section" id="about">
+      <h2>About me</h2>
+      <div class="about">
         <div class="about-text">
-          <h2>About Me</h2>
           <p>
             Hi! I'm Tấn Khiêm, an Information Technology student at UEH with a
             passion for technology and software development.
@@ -127,259 +99,100 @@
             to open source projects, and sharing knowledge with the developer
             community.
           </p>
-
-          <div class="contact-info">
-            <div class="contact-item">
-              <i class="fas fa-envelope"></i>
-              <a href="mailto:hsntk1610@gmail.com">hsntk1610@gmail.com</a>
-            </div>
-            <div class="contact-item">
-              <i class="fab fa-linkedin"></i>
-              <a href="https://www.linkedin.com/in/khi%C3%AAm-t%E1%BA%A5n-29a949374/" target="_blank"
-                rel="noopener">linkedin.com/in/me</a>
-            </div>
-            <div class="contact-item">
-              <i class="fab fa-github"></i>
-              <a href="https://github.com/nguyentankhiem1610" target="_blank" rel="noopener">github.com/me</a>
-            </div>
-            <div class="contact-item">
-              <i class="fas fa-map-marker-alt"></i>
-              <span>Hồ Chí Minh, Việt Nam</span>
-            </div>
-          </div>
         </div>
-
-        <div class="about-image">
-          <img class="about-image-box" src="img/logoNutanKIT.png" alt="Avatar">
+        <div class="card id-card">
+          <img src="img/logo-pixel.png" alt="NuTanKIT logo" width="312" height="284" loading="lazy">
+          <ul>
+            <li><i data-icon="mail"></i><a href="mailto:hsntk1610@gmail.com">hsntk1610@gmail.com</a></li>
+            <li><i data-icon="github"></i><a href="https://github.com/nguyentankhiem1610" target="_blank"
+                rel="noopener">nguyentankhiem1610</a></li>
+            <li><i data-icon="linkedin"></i><a
+                href="https://www.linkedin.com/in/khi%C3%AAm-t%E1%BA%A5n-29a949374/" target="_blank"
+                rel="noopener">Khiêm Tấn</a></li>
+            <li><i data-icon="pin"></i><span>Hồ Chí Minh, Việt Nam</span></li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills Section -->
-  <section class="skills" id="skills">
-    <div class="container-section">
-      <h2 class="section-title">Skills</h2>
-      <div class="skills-grid scroll-reveal">
-        <div class="skill-card">
-          <div class="skill-icon">
-            <i class="fas fa-code"></i>
-          </div>
-          <h3>Frontend Development</h3>
-          <div class="skill-items">
-            <span class="skill-tag">HTML5</span>
-            <span class="skill-tag">CSS3</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Bootstrap</span>
-            <span class="skill-tag">Tailwind</span>
-          </div>
+    <section class="section" id="skills">
+      <h2>Skills</h2>
+      <dl class="inventory">
+        <div>
+          <dt>Frontend</dt>
+          <dd><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Bootstrap</span><span>Tailwind</span>
+          </dd>
         </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">
-            <i class="fas fa-server"></i>
-          </div>
-          <h3>Backend Development</h3>
-          <div class="skill-items">
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">Express</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">PHP</span>
-            <!-- <span class="skill-tag">Laravel</span> -->
-            <!-- <span class="skill-tag">REST API</span> -->
-          </div>
+        <div>
+          <dt>Backend</dt>
+          <dd><span>Node.js</span><span>Express</span><span>Python</span><span>PHP</span></dd>
         </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">
-            <i class="fas fa-database"></i>
-          </div>
-          <h3>Database & Tools</h3>
-          <div class="skill-items">
-            <span class="skill-tag">MongoDB</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">PostgreSQL</span>
-            <!-- <span class="skill-tag">Firebase</span> -->
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">Docker</span>
-          </div>
+        <div>
+          <dt>Database &amp; tools</dt>
+          <dd><span>MongoDB</span><span>MySQL</span><span>PostgreSQL</span><span>Git</span><span>Docker</span></dd>
         </div>
+      </dl>
+    </section>
 
-        <!-- <div class="skill-card">
-            <div class="skill-icon">
-              <i class="fas fa-cogs"></i>
-            </div>
-            <h3>DevOps & Cloud</h3>
-            <div class="skill-items">
-              <span class="skill-tag">AWS</span>
-              <span class="skill-tag">Heroku</span>
-              <span class="skill-tag">Netlify</span>
-              <span class="skill-tag">GitHub Pages</span>
-              <span class="skill-tag">CI/CD</span>
-              <span class="skill-tag">Linux</span>
-            </div>
-          </div> -->
+    <section class="section" id="journey">
+      <h2>Learning journey</h2>
+      <ol class="path">
+        <li class="done">
+          <p class="when">Aug 2021 - Jun 2024</p>
+          <h3>Tu Nghia No.1 High School</h3>
+          <p>Learning with a strong focus on Mathematics.</p>
+        </li>
+        <li class="here">
+          <p class="when">Aug 2024 - Present</p>
+          <h3>UEH University</h3>
+          <p>Pursuing a Bachelor's degree in Information Technology.</p>
+        </li>
+      </ol>
+    </section>
 
-        <!-- <div class="skill-card">
-            <div class="skill-icon">
-              <i class="fas fa-palette"></i>
-            </div>
-            <h3>Design & UX</h3>
-            <div class="skill-items">
-              <span class="skill-tag">UI/UX Design</span>
-              <span class="skill-tag">Figma</span>
-              <span class="skill-tag">Adobe XD</span>
-              <span class="skill-tag">Responsive Design</span>
-              <span class="skill-tag">Accessibility</span>
-            </div>
-          </div> -->
+    <!-- Projects: the content lives in projects.js -->
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+      <p class="lead">Three are live right now. The rest are on GitHub.</p>
+      <div id="liveProjects" class="live"></div>
+      <div id="moreProjects" class="grid"></div>
 
-        <!-- <div class="skill-card">
-            <div class="skill-icon">
-              <i class="fas fa-graduation-cap"></i>
-            </div>
-            <h3>Soft Skills</h3>
-            <div class="skill-items">
-              <span class="skill-tag">Problem Solving</span>
-              <span class="skill-tag">Team Work</span>
-              <span class="skill-tag">Communication</span>
-              <span class="skill-tag">Project Mgmt</span>
-              <span class="skill-tag">Agile/Scrum</span>
-            </div> -->
-      </div>
-    </div>
-    </div>
-  </section>
+      <h3 class="sub" id="allRepos">All repositories</h3>
+      <div class="filters" id="repoFilters" role="group" aria-label="Filter repositories by language"></div>
+      <ul class="repos" id="repoList" aria-labelledby="allRepos"></ul>
+      <button type="button" class="btn" id="repoMore" hidden></button>
+      <noscript><p><a href="https://github.com/nguyentankhiem1610?tab=repositories">See my projects on GitHub</a></p></noscript>
+    </section>
+  </main>
 
-  <!-- Learning Journey Section -->
-  <section class="journey" id="journey">
-    <div class="container-section">
-      <h2 class="section-title">Learning Journey</h2>
-      <div class="timeline scroll-reveal">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <p class="timeline-date">Aug 2021 - Jun 2024</p>
-            <h3>Tu Nghia No.1 High School</h3>
-            <p>
-              Learning with a strong focus on Mathematics.
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <p class="timeline-date">Aug 2024 - Present</p>
-            <h3>UEH University</h3>
-            <p>
-              Pursuing a Bachelor's degree in Information Technology.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section class="projects" id="projects">
-    <div class="container-section">
-      <h2 class="section-title">Featured Projects</h2>
-      <div class="projects-grid scroll-reveal">
-        <div class="project-card">
-          <div class="project-image">🛒</div>
-          <div class="project-content">
-            <h3>E-Commerce Website - FPT Shop</h3>
-            <p>
-              An e-commerce website cloning FPT Shop, developed by Group 1.
-              It allows users to browse, search, and purchase tech products (phones, laptops, accessories)
-              with a complete customer storefront and a backend admin dashboard for managing products and orders.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">PHP</span>
-              <span class="project-tag">MySQL</span>
-              <span class="project-tag">HTML5, CSS3, JavaScript, Bootstrap</span>
-            </div>
-            <div class="project-links">
-              <a href="#" class="project-link">
-                <i class="fas fa-globe"></i> Demo
-              </a>
-              <a href="#" class="project-link">
-                <i class="fab fa-github" href="https://github.com/nguyentankhiem1610/NHOM_1_WEB"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    </div>
-  </section>
-
-  <!-- Floating Contact Button -->
-  <button class="floating-contact-btn" id="floatingContactBtn" title="Open contact form">
-    <i class="fas fa-envelope-open-text"></i>
-  </button>
-
-  <!-- Contact Modal -->
-  <div class="contact-modal" id="contactModal">
-    <div class="modal-overlay" id="modalOverlay"></div>
-    <div class="modal-content">
-      <button class="modal-close-btn" id="modalCloseBtn" title="Close contact form">
-        <i class="fas fa-times-circle"></i>
-      </button>
-      <h2 class="modal-title">Contact Me</h2>
-      <form class="contact-form" action="https://formspree.io/f/xvzjqweo" method="POST">
-        <input type="hidden" name="_subject" value="New Contact Form Submission!">
-        <input type="hidden" name="_captcha" value="false">
-        <div class="form-group">
-          <label for="name">Tên của bạn</label>
-          <input type="text" id="name" name="name" required placeholder="Nhập tên của bạn">
-        </div>
-        <div class="form-group">
-          <label for="email">Email của bạn</label>
-          <input type="email" id="email" name="email" required placeholder="Nhập email của bạn">
-        </div>
-        <div class="form-group">
-          <label for="message">Nội dung</label>
-          <textarea id="message" name="message" rows="5" required placeholder="Nhập nội dung..."></textarea>
-        </div>
-        <button type="submit" class="submit-btn">
-          <i class="fas fa-paper-plane"></i> Gửi
-        </button>
-      </form>
-
-      <!-- Backup option: Direct email link -->
-      <p class="backup-email" style="margin-top: 15px; text-align: center;">
-        Hoặc gửi email trực tiếp:
-        <a href="mailto:hsntk1610@gmail.com"
-          style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
-          hsntk1610@gmail.com
-        </a>
-      </p>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container text-center">
-      <p class="footer-copyright-text">
-        <i class="fas fa-heart heart-icon"></i>
-        Designed & Developed by <strong>Tấn Khiêm</strong>
-        <i class="fas fa-heart heart-icon"></i>
-      </p>
-      <p class="footer-rights-text">
-        © 2026. All rights reserved.
-      </p>
-    </div>
+  <footer class="footer">
+    <p>Designed &amp; developed by <strong>Tấn Khiêm</strong></p>
+    <p>© 2026. All rights reserved.</p>
   </footer>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <button type="button" class="floating" data-open-contact aria-label="Open contact form"><i
+      data-icon="mail"></i></button>
 
-  <!-- Custom JavaScript -->
+  <dialog id="contact" aria-labelledby="contactTitle">
+    <button type="button" class="tool close" id="contactClose" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="contactTitle">Contact me</h2>
+    <form action="https://formspree.io/f/xvzjqweo" method="POST" lang="vi">
+      <input type="hidden" name="_subject" value="New Contact Form Submission!">
+      <input type="hidden" name="_captcha" value="false">
+      <label for="name">Tên của bạn</label>
+      <input type="text" id="name" name="name" autocomplete="name" required placeholder="Nhập tên của bạn">
+      <label for="email">Email của bạn</label>
+      <input type="email" id="email" name="email" autocomplete="email" required placeholder="Nhập email của bạn">
+      <label for="message">Nội dung</label>
+      <textarea id="message" name="message" rows="4" required placeholder="Nhập nội dung..."></textarea>
+      <button type="submit" class="btn btn-main">Gửi</button>
+      <p>Hoặc gửi email trực tiếp: <a href="mailto:hsntk1610@gmail.com">hsntk1610@gmail.com</a></p>
+    </form>
+  </dialog>
+
+  <script src="./projects.js"></script>
   <script src="./script.js"></script>
+  <script src="./bots.js"></script>
 </body>
 
 </html>
